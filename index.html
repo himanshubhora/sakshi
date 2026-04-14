@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Society</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<section id="loginPage" class="page hidden">
+  <h1>Login</h1>
+
+  <form onsubmit="loginUser(event)" class="form">
+    <input id="loginName" placeholder="Username" required>
+    <input id="loginPass" type="password" placeholder="Password" required>
+    <button class="btn">Login</button>
+  </form>
+</section>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="logo">🏢 Smart Society</div>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <nav class="nav" id="navMenu">
+    <button onclick="showPage('home'); closeMenu()">Home</button>
+    <button onclick="showPage('submit'); closeMenu()">Submit</button>
+    <button onclick="showPage('history'); closeMenu()">History</button>
+    <button onclick="showPage('about'); closeMenu()">About</button>
+   
+<button onclick="showPage('login'); closeMenu()" style="
+  
+    background: #ff3b3b;
+    border: 2px solid white;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 50px;
+    cursor: pointer;">Login</button>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="homePage" class="page">
+  <div class="hero">
+    <h1>Smart Society Dashboard</h1>
+    <p>Manage complaints easily and track everything in real-time</p>
+    <button class="btn" onclick="showPage('submit')"">+ Add Complaint</button>
+  </div>
+
+  <div class="stats">
+    <div class="card">
+      <h2 id="pending">0</h2>
+      <p>Pending</p>
+    </div>
+    <div class="card">
+      <h2 id="progress">0</h2>
+      <p>In Progress</p>
+    </div>
+    <div class="card">
+      <h2 id="resolved">0</h2>
+      <p>Resolved</p>
+    </div>
+  </div>
+
+  <div class="services">
+    <div class="service-card"><i class="fas fa-tools"></i><h3>Maintenance</h3></div>
+    <div class="service-card"><i class="fas fa-shield-alt"></i><h3>Security</h3></div>
+    <div class="service-card"><i class="fas fa-broom"></i><h3>Cleaning</h3></div>
+  </div>
+
+  <div class="banner">
+    <div class="banner-card">
+      <h2>📢 Society Notices</h2>
+      <ul>
+        <li>Water supply maintenance on Sunday</li>
+        <li>Parking rules updated</li>
+        <li>Monthly meeting on 25th</li>
+      </ul>
+    </div>
+
+    <div class="banner-card">
+      <h2>150+</h2>
+      <p>Residents</p>
+    </div>
+
+    <div class="banner-card">
+      <h2>45+</h2>
+      <p>Complaints Solved</p>
+    </div>
+
+    <div class="banner-card">
+      <h2>10+</h2>
+      <p>Staff</p>
+    </div>
+  </div>
+
+  <h2>Recent Complaints</h2>
+  <div id="list"></div>
+</section>
+
+<!-- SUBMIT -->
+<section id="submitPage" class="page hidden">
+  <h1>Submit Complaint</h1>
+
+  <form onsubmit="addComplaint(event)" class="form">
+    <input id="name" placeholder="Your Name" required>
+    <input id="flat" placeholder="Flat No" required>
+
+    <select id="category">
+      <option>Plumbing</option>
+      <option>Electricity</option>
+      <option>Cleaning</option>
+    </select>
+
+    <textarea id="desc" placeholder="Description"></textarea>
+
+    <button class="btn">Submit</button>
+  </form>
+</section>
+
+<!-- HISTORY -->
+<section id="historyPage" class="page hidden">
+  <h1>Complaint History</h1>
+  <div id="table"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="aboutPage" class="page hidden">
+  <h1>About Society</h1>
+  <p>This system helps residents manage complaints easily.</p>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="footer">
+  <div class="footer-container">
+
+    <div class="footer-box">
+      <h3>Complaint System</h3>
+      <p>Manage society issues easily and quickly.</p>
+      <button class="feedback-btn" onclick="feedback()">Give Feedback</button>
+    </div>
+
+    <div class="footer-box">
+      <h3>Services</h3>
+      <ul>
+        <li>Water Issues</li>
+        <li>Electricity</li>
+        <li>Road Problems</li>
+      </ul>
+    </div>
+
+    <div class="footer-box">
+      <h3>Contact</h3>
+      <p>📞 +91 9876543210</p>
+      <p>📧 support@gmail.com</p>
+      <p>📍 Delhi, India</p>
+    </div>
+
+    <div class="footer-box">
+      <h3>User Feedback</h3>
+      <div id="feedbackList"></div>
+    </div>
+
+    
+
+  </div>
+
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
